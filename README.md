@@ -30,6 +30,7 @@ firmware/
 Use Arduino CLI, not PlatformIO. No IDE needed. Run commands from the repository root.
 
 If Arduino CLI is not installed and Homebrew is available:
+
 ```sh
 brew install arduino-cli
 arduino-cli version
@@ -47,11 +48,12 @@ arduino-cli compile --profile xiao firmware
 The profile defines the board/core and NeoPixel library; Arduino CLI can fetch profile dependencies as needed. If a pinned version or board identifier is unavailable, inspect the package index/board list, choose a compatible stable version, and update the profile. Do not substitute a generic ESP32 board silently.
 
 After Ben checks wiring and connects a data-capable USB cable:
+
 ```sh
 arduino-cli board list
 ```
 
-Select the actual XIAO port (on macOS often /dev/cu.usbmodem*). Do not guess if several devices are present. Close other serial monitors before upload.
+Select the actual XIAO port (on macOS often /dev/cu.usbmodem\*). Do not guess if several devices are present. Close other serial monitors before upload.
 
 ```sh
 # Replace the example path with the discovered port.
@@ -72,4 +74,3 @@ If upload/serial discovery fails, check the cable, board selection, port, and Se
 - [Arduino CLI build profiles](https://arduino.github.io/arduino-cli/latest/sketch-project-file/)
 - [Espressif Arduino core installation](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
 - [Seeed XIAO ESP32-C3 getting started](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
-# Seed-Lamp
