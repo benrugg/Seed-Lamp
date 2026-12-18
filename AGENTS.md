@@ -9,6 +9,12 @@ This is a personal art project, not a startup, product, or engineering exercise.
 - Read [docs/artistic-concept.md](docs/artistic-concept.md) for the creative direction.
 - Read [docs/experiments.md](docs/experiments.md) for the next experiment and actual observations.
 
+## Local Codex access
+
+- The repository is at `/Users/benrugg/Dev/Seed-Lamp`. Use that as the working directory for project commands. For future sessions, open this directory directly as the Codex workspace so it is within the workspace's writable roots.
+- On Ben's Mac, `/Users/benrugg/Documents` is a symlink. A Codex chat rooted at `~/Documents/ChatGPT/Art projects` failed to start sandboxed commands with "symlinked writable roots are not supported," even with Seed-Lamp as the command's working directory. The symlink is in the chat's workspace path.
+- In that chat, reading the sketch and running `arduino-cli board list` both succeeded from Seed-Lamp using `require_escalated`. If the same error recurs, use the normal approval flow for the specific command. Check the current workspace's writable roots before editing.
+
 ## How to collaborate
 
 - Optimize for short feedback loops: idea → code → compile → upload → observe the physical piece.

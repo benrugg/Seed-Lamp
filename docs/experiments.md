@@ -5,7 +5,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | ID | Experiment | State |
 | --- | --- | --- |
 | E00 | Breadboard, solder and wire initial circuit | Assembled; breadboard tested; final electrical checks not recorded |
-| E01 | First warm-white light | Next; starter sketch drafted |
+| E01 | First warm-white light | Passed; NeoPixel Jewel lit at about 12% brightness |
 | E02 | Test each RGBW channel separately | Planned |
 | E03 | Gentle fades and breathing | Planned |
 | E04 | Subtle color mixing and individual pixel patterns | Planned |
@@ -54,7 +54,11 @@ Measure current in each state before selecting a battery. Evaluate PIR wake dete
 ### 2026-12-17 — bench assembly
 - Ben confirmed breadboard continuity and reported soldering and wiring the initial three boards.
 - Last wiring photo was visually reviewed, with no obvious discrepancy reported. Final continuity/short-check outcomes not recorded.
-- No confirmed powered LED result.
+- The LEDs had yet to be tested at this stage.
+
+### E01 — First light result
+- Ben confirmed that the wiring worked and the NeoPixel Jewel lit at about 12% brightness.
+- All seven pixels glowed evenly in warm white. Ben observed no flicker or unusual warmth in any component.
 
 ### Next entry (fill in after experiment)
 - Date / experiment:
