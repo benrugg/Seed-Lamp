@@ -5,6 +5,7 @@
 namespace {
 constexpr uint32_t kFadeMs = 2500;
 constexpr float kChannelBudget = 128.0f;
+constexpr float kSpiralChannelBudget = 255.0f;
 
 struct Light {
   float red;
@@ -116,11 +117,11 @@ constexpr Scene kScenes[] = {
 constexpr uint8_t kSceneCount = sizeof(kScenes) / sizeof(kScenes[0]);
 static_assert(kShowMs == kSceneCount * kSceneMs, "Update the show length when adding scenes");
 
-Rgbw limitOutput(Light light) {
-  // Budget RGB and white together using the E03 white-only peak as the limit.
+Rgbw limitOutput(Light light, float channelBudget = kChannelBudget) {
+  // Scale from the original E03 budget while keeping RGB and white under one cap.
   // Truncate after scaling so quantizing four channels cannot exceed the cap.
   const float total = light.red + light.green + light.blue + light.white;
-  const float scale = total > kChannelBudget ? kChannelBudget / total : 1.0f;
+  const float scale = channelBudget / (total > kChannelBudget ? total : kChannelBudget);
   return {
     static_cast<uint8_t>(light.red * scale),
     static_cast<uint8_t>(light.green * scale),
@@ -182,5 +183,6 @@ Rgbw renderSpiral(uint8_t pixel, uint32_t showMs) {
     white = 13 * head * head * head;
   }
 
-  return limitOutput({color.red * level, color.green * level, color.blue * level, white});
+  return limitOutput({color.red * level, color.green * level, color.blue * level, white},
+                     kSpiralChannelBudget);
 }

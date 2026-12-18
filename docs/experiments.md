@@ -62,6 +62,18 @@ Ben shone the [E09 spiral](#e09--fast-spiral-with-a-slow-color-sweep) through a 
 - **The water softens the animation.** The spiral was hard to recognize as a shape in the projection, but its shifting colors and variations in light were enjoyable. Even a bold LED pattern can read as subtle once projected through water.
 - **Tapping the ornament produced too little change.** The manual test did not create the visible shifts in the caustic patterns Ben was picturing.
 
+### Ornament shape follow-up
+
+Ben tried a second plastic ornament shaped like an old jumbo Christmas light, with a pointed, roughly conical profile. Filled about halfway with water, it produced a bright, ball-lightning-like effect in the center, surrounded by broad, diffuse caustics. The projection looked less like a recognizable pattern and more like organic moving light, which Ben liked.
+
+Bulb shape is another variable for the finished lamp. Compare the rounded and pointed ornaments at similar fill levels, with LED spacing and animation held steady, to see which parts of the effect carry over.
+
+### Brightness follow-up
+
+Ben liked the projection but found it dim. The brighter E09 build doubles the spiral's LED drive while keeping each pixel at or below one full channel's worth of combined RGBW output. It was built and uploaded on the existing USB setup. Ben confirmed the new version looks brighter and chose to keep this setting for now. Actual USB current remains unmeasured.
+
+A software sweep estimated the brightest frame at about 67 mA of emitter drive, up from about 33 mA, using 20 mA per full channel. This omits pixel logic and the XIAO. Adafruit's conservative all-channels estimate is 80 mA per RGBW pixel, or 560 mA for the Jewel before the XIAO. For that load, use a regulated 5 V supply rated for at least 1 A directly on the Jewel, with a shared ground and separate +5 V rails if the XIAO stays on Mac USB. Size any future motor separately. [Adafruit RGBW power estimates](https://learn.adafruit.com/introducing-feather-rp2040-scorpio/powering-scorpio-neopixel-projects) · [NeoPixel power wiring](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels) · [XIAO power pins](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#power-pins)
+
 ### Next — Vibration test on the same ornament
 
 Test how a vibrator coupled to the small plastic ornament changes the water and the projected caustics. Keep the water and powered electronics physically separate. Start with a still-water baseline and keep the fill level, LED spacing, and animation fixed when comparing vibration settings. Watch the projection as well as the water, and note how much movement is visible and how much noise it takes to get there.
@@ -84,7 +96,7 @@ Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the writ
 
 ## E09 — Fast spiral with a slow color sweep
 
-The center pulses just ahead of a bright head and a softer trailing glow circling the six outer pixels. The head makes one turn every 960 ms, while the color blends through the rainbow over 24 seconds. The firmware keeps the same RGBW drive cap as E04.
+The center pulses just ahead of a bright head and a softer trailing glow circling the six outer pixels. The head makes one turn every 960 ms, while the color blends through the rainbow over 24 seconds. The initial upload used the E04 RGBW drive cap. The [brightness follow-up](#brightness-follow-up) raises it for the spiral only.
 
 The XIAO build and verified USB upload succeeded. A software check verified 25 turns across a full color cycle and checked the output cap. Ben liked the spiral on the lamp and found the stronger movement fun and easy to see. The spiral remains the active pattern. In the [E05 water test](#e05--optical-and-vibration-tests), it produced appealing changes in color and light even when the spiral shape itself was hard to read. A variation is still a candidate for the finished lamp.
 
