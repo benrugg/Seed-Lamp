@@ -46,3 +46,7 @@ Generated in the Art projects conversation on December 4:
 They are exploratory references, not fabrication drawings. Ben can add copies to this repository if useful.
 
 Prioritize the physical experiments over more digital mockups unless Ben asks otherwise.
+
+## After the first lamp
+
+See the deferred [V2 voice-programmable lamp concept](v2-voice-programmable-lamp.md).
