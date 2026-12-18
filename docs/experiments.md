@@ -9,11 +9,11 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E02 | Test each RGBW channel separately | Skipped for now |
 | E03 | Gentle fades and breathing | Complete; slow, subtle warm-white animation verified on the lamp |
 | E04 | Warm-white and holiday color patterns | Complete; visual check passed |
-| E05 | Light through water and mechanical rippling | Idea |
+| E05 | Light through water and mechanical rippling | Water optics tested; vibration test next |
 | E06 | Radar telemetry and motion mapping | Idea |
 | E07 | Presence wake/sleep and power budget | Idea |
 | E08 | Rainbow strobe | Uploaded for a bench trial; superseded by E09 on the lamp |
-| E09 | Fast spiral with a slow color sweep | Visual check passed; try a variation through water |
+| E09 | Fast spiral with a slow color sweep | Visual check passed; water softens the spiral into flowing color |
 
 ## E01 — First light
 
@@ -53,7 +53,20 @@ Try one full loop with diffusion and see which scenes feel most like the lamp. T
 
 ## E05 — Optical and vibration tests
 
-First test how light behaves through/against still water with dry, electrically separate electronics. Then manually create ripples and compare the patterns. Only after that, prototype motor drive and mechanical coupling safely. Observe noise, resonance, ripple decay, stability and optical character. Try a variation of the [E09 spiral](#e09--fast-spiral-with-a-slow-color-sweep) as a light source and see how clearly its movement reads through the water.
+### Water optics — bench findings
+
+Ben shone the [E09 spiral](#e09--fast-spiral-with-a-slow-color-sweep) through a small, clear plastic Christmas ornament at several water levels. The projection already looked great.
+
+- **Water level matters.** Changing the fill made a big difference to the spread of the refracted light. Ben suspects the width of the bulb at the waterline may help explain the change; the mechanism is still open.
+- **LED-to-bulb spacing may be the stronger control.** Bringing the LEDs close to the bulb and water spread the beam widely. Moving them farther away made it much narrower. The vertical gap may be a useful way to tune the beam in the finished lamp.
+- **The water softens the animation.** The spiral was hard to recognize as a shape in the projection, but its shifting colors and variations in light were enjoyable. Even a bold LED pattern can read as subtle once projected through water.
+- **Tapping the ornament produced too little change.** The manual test did not create the visible shifts in the caustic patterns Ben was picturing.
+
+### Next — Vibration test on the same ornament
+
+Test how a vibrator coupled to the small plastic ornament changes the water and the projected caustics. Keep the water and powered electronics physically separate. Start with a still-water baseline and keep the fill level, LED spacing, and animation fixed when comparing vibration settings. Watch the projection as well as the water, and note how much movement is visible and how much noise it takes to get there.
+
+Ben's working hypothesis is that this small vessel may need faster waves with more amplitude than tapping produced. The experiment should establish whether frequency, amplitude, or how the vibration couples to the ornament makes the clearest difference.
 
 ## E06 — Sensing
 
@@ -73,7 +86,7 @@ Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the writ
 
 The center pulses just ahead of a bright head and a softer trailing glow circling the six outer pixels. The head makes one turn every 960 ms, while the color blends through the rainbow over 24 seconds. The firmware keeps the same RGBW drive cap as E04.
 
-The XIAO build and verified USB upload succeeded. A software check verified 25 turns across a full color cycle and checked the output cap. Ben liked the spiral on the lamp and found the stronger movement fun and easy to see. He wants to try a variation in the finished lamp: the moving trail might remain visible through water and feel like part of the flow. That optical effect is still to be tested. The spiral remains the active pattern.
+The XIAO build and verified USB upload succeeded. A software check verified 25 turns across a full color cycle and checked the output cap. Ben liked the spiral on the lamp and found the stronger movement fun and easy to see. The spiral remains the active pattern. In the [E05 water test](#e05--optical-and-vibration-tests), it produced appealing changes in color and light even when the spiral shape itself was hard to read. A variation is still a candidate for the finished lamp.
 
 ## Observation log
 
