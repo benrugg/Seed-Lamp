@@ -57,6 +57,28 @@ A brief continuity beep may be due to charging a capacitor; investigate persiste
 
 Start with low brightness (global brightness 32/255, one white channel only). USB supply capacity, the XIAO USB power path, breadboard contacts and wires all impose limits; do not infer a safe current from the wall adapter's rating alone. Don't enable full-brightness multi-channel white, add more pixels, or add other loads without reviewing current budget. If there is excessive heat, unusual smell or unstable power, disconnect promptly.
 
+## On the bench — vibration prototype (E05)
+
+| Part | Model / details | Status |
+| --- | --- | --- |
+| Vibration motor | [Adafruit #1201 — Vibrating Mini Motor Disc](https://www.adafruit.com/product/1201) | Purchased |
+| Motor driver | [Adafruit #5648 — STEMMA MOSFET Driver](https://www.adafruit.com/product/5648) | Purchased |
+| Cable | [Adafruit #3893 — STEMMA 3-pin male header cable](https://www.adafruit.com/product/3893) | Purchased |
+
+| From | To | Wire color |
+| --- | --- | --- |
+| XIAO 3V3 | Driver V+ | STEMMA red |
+| XIAO GND | Driver GND | STEMMA black |
+| XIAO D1 (GPIO3) | Driver In | STEMMA white |
+| Motor red lead | Driver screw terminal + | Motor red |
+| Motor blue lead | Driver screw terminal − | Motor blue |
+
+The vibration test uses D1 (GPIO3). The light test uses D3 (GPIO5) for the Jewel. The driver switches the motor's negative lead and includes a flyback diode. D1 supplies the PWM signal and the XIAO 3V3 rail supplies motor power. [XIAO pinout](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#pin-multiplexing) · [Driver pinout](https://learn.adafruit.com/adafruit-mosfet-driver/pinouts)
+
+The motor is rated for 2.5–3.8 V. Adafruit lists about 60 mA running at 3 V. Startup current and 3V3 behavior on this bench setup are unmeasured. With USB disconnected, check the five connections, screw-terminal grip, and that 3V3 and GND are free of shorts. Start with a dry, motor-only trial and stop if the XIAO resets or the supply sags. For ripple trials, couple the motor to the dry exterior of the vessel and keep the XIAO, driver, and wiring away from water.
+
+See the [disc motor result](experiments.md#disc-motor-result) and [test setup](experiments.md#disc-motor-test-setup) for the E05 observations and serial controls.
+
 ## Later-stage inventory / proposed additions
 
 Ben purchased initial prototyping supplies; exact model, rating and wiring of these additional parts have not been confirmed in the current conversation.
@@ -66,7 +88,6 @@ Ben purchased initial prototyping supplies; exact model, rating and wiring of th
 | Seeed Studio MR24HPC1 24 GHz mmWave presence module | Presence, activity and possible distance-based response | Verify available telemetry, UART protocol, power and interface logic before connection |
 | 2 mm to 2.54 mm adapter | Radar connection | Verify adapter pin mapping; do not assume wire colors |
 | Small low-profile PIR | Low-power room-entry detection / potential wake trigger | Exact model and logic level TBD |
-| Small coin vibration motor | Excite ripples in water | Exact voltage/current TBD; switch with suitable transistor/MOSFET and flyback protection for a brushed DC motor, not a GPIO |
 | Rechargeable battery and power system | Standalone operation | Future design; verify charge system, protected cell, voltage conversion, safe current, sleep/wake, isolation and backfeed prevention |
 
 Do not assume the BFF provides a 5V boost converter. Battery voltage alone may not provide the same 5V rail as USB. Plan and measure the whole power system first, with a dry isolated prototype before integrating water.

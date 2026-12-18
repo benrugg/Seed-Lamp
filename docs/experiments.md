@@ -9,7 +9,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E02 | Test each RGBW channel separately | Skipped for now |
 | E03 | Gentle fades and breathing | Complete; slow, subtle warm-white animation verified on the lamp |
 | E04 | Warm-white and holiday color patterns | Complete; visual check passed |
-| E05 | Light through water and mechanical rippling | Water optics tested; vibration test next |
+| E05 | Light through water and mechanical rippling | Water optics and disc motor tested. Motor produced essentially no visible ripples. |
 | E06 | Radar telemetry and motion mapping | Idea |
 | E07 | Presence wake/sleep and power budget | Idea |
 | E08 | Rainbow strobe | Uploaded for a bench trial; superseded by E09 on the lamp |
@@ -74,11 +74,35 @@ Ben liked the projection but found it dim. The brighter E09 build doubles the sp
 
 A software sweep estimated the brightest frame at about 67 mA of emitter drive, up from about 33 mA, using 20 mA per full channel. This omits pixel logic and the XIAO. Adafruit's conservative all-channels estimate is 80 mA per RGBW pixel, or 560 mA for the Jewel before the XIAO. For that load, use a regulated 5 V supply rated for at least 1 A directly on the Jewel, with a shared ground and separate +5 V rails if the XIAO stays on Mac USB. Size any future motor separately. [Adafruit RGBW power estimates](https://learn.adafruit.com/introducing-feather-rp2040-scorpio/powering-scorpio-neopixel-projects) · [NeoPixel power wiring](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels) · [XIAO power pins](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#power-pins)
 
-### Next — Vibration test on the same ornament
+### Disc motor result
 
-Test how a vibrator coupled to the small plastic ornament changes the water and the projected caustics. Keep the water and powered electronics physically separate. Start with a still-water baseline and keep the fill level, LED spacing, and animation fixed when comparing vibration settings. Watch the projection as well as the water, and note how much movement is visible and how much noise it takes to get there.
+Ben tested the Adafruit #1201 disc motor on the water-filled ornament. The PWM controls worked as intended. Steady intensity, gradual ramps, and rhythmic pulses all worked, but the disc produced only tiny, rapid vibrations and essentially no visible ripples.
 
-Ben's working hypothesis is that this small vessel may need faster waves with more amplitude than tapping produced. The experiment should establish whether frequency, amplitude, or how the vibration couples to the ornament makes the clearest difference.
+For the next mechanical test, Ben wants to rock the whole bulb roughly twice per second, moving it a few millimeters to each side of its resting position. The rate and travel that produce the desired ripples are still open.
+
+### Disc motor test setup
+
+Use the standalone [vibration test sketch](../src/vibration_test/vibration_test.ino) and the [E05 wiring](hardware.md#on-the-bench--vibration-prototype-e05). The sketch leaves the motor off at boot. It runs from USB serial independently of the lighting and sensors.
+
+With the wiring checked and the XIAO port identified, run from the repository root. Set `PORT` to the actual XIAO port from `arduino-cli board list`.
+
+```sh
+arduino-cli compile --profile xiao src/vibration_test
+arduino-cli upload --profile xiao --port "$PORT" src/vibration_test
+arduino-cli monitor --fqbn esp32:esp32:XIAO_ESP32C3 --port "$PORT" --config baudrate=115200
+```
+
+Send a command followed by Enter. The number is steady or peak PWM duty in percent (0–100). Each trial stops after 12 seconds.
+
+| Example | Behavior |
+| --- | --- |
+| `hold 50` | Steady vibration at 50% duty |
+| `ramp 70` | 2 seconds up to 70%, 2 seconds down, then 2 seconds off. Repeats twice total |
+| `pulse 70` | 250 ms at 70% duty followed by 750 ms off, once per second |
+| `stop` | Stop immediately |
+| `help` | Show commands |
+
+Start with `hold 50` on the dry bench. Step the duty up if the disc stays still, and note the lowest duty that reliably starts it. Duty is a control setting and its relationship to actual vibration depends on the motor and mounting. Compare ramps and pulses at the same peak duty. For the water trial, take a still-water baseline with `stop`, and keep the fill level, vessel position, and any independent illumination fixed. Note how the mounting affects ripple visibility, settling time, and noise.
 
 ## E06 — Sensing
 
@@ -92,7 +116,7 @@ Measure current in each state before selecting a battery. Evaluate PIR wake dete
 
 A standalone experiment on the seven-pixel Jewel. All seven rainbow colors flash together for 120 ms, followed by 380 ms of black. The colors advance one pixel on each flash, repeating every 3.5 seconds. The dedicated white channel is off and the combined RGB drive stays within the E04 cap.
 
-Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the write. A software check verified the palette, blackout timing, and output cap across a full loop. In [the sketch](../firmware/firmware.ino), set `kEffect` to `kRainbowStrobe` to restore this experiment or `kHolidayShow` to restore E04, then upload.
+Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the write. A software check verified the palette, blackout timing, and output cap across a full loop. In [the light test sketch](../src/light_test/light_test.ino), set `kEffect` to `kRainbowStrobe` to restore this experiment or `kHolidayShow` to restore E04, then upload.
 
 ## E09 — Fast spiral with a slow color sweep
 

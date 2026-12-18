@@ -2,28 +2,23 @@
 
 A small sculptural ambient light that may respond to a person's presence, proximity and activity with gently changing warm light and moving patterns created by water. This is a creative exploration for enjoyment, not a commercial product.
 
-## Where we left off — December 17, 2026
+## Current bench results
 
-- Breadboard continuity checked by Ben.
-- Seeed Studio XIAO ESP32-C3, Adafruit NeoPixel Driver BFF, and seven-pixel warm-white RGBW NeoPixel Jewel assembled separately on a breadboard.
-- BFF headers and Jewel wires soldered; the last wiring photograph appeared consistent with the intended wiring. Final end-to-end continuity and short-check results have not been individually recorded.
-- Next: confirm power-off checks, then compile/upload the first low-brightness warm-white test.
-- No firmware has been confirmed as uploaded or tested yet. Motion sensors, vibration and battery power are future experiments.
+- The initial warm-white test passed. The lighting sketch now runs the E09 spiral, which Ben tested through water-filled ornaments.
+- The PWM disc motor responded to steady drive, ramps, and pulses. Its motion was too small and fast to produce visible ripples in the ornament. The next mechanical experiment calls for slower rocking with a few millimeters of travel in each direction.
+
+See the [experiment log](docs/experiments.md) for bench observations and [hardware notes](docs/hardware.md) for wiring.
 
 ## Project layout
 
-```
-AGENTS.md                 Working instructions for Codex
-README.md                 This overview and development workflow
-docs/
-  artistic-concept.md     Creative direction and open questions
-  hardware.md             Hardware inventory, wiring, and precautions
-  experiments.md          Experiment roadmap and observation log
-firmware/
-  firmware.ino           Minimal first-light sketch
-  sketch.yaml             Arduino CLI build profile
-.gitignore
-```
+| Path | Purpose |
+| --- | --- |
+| [src/light_test/](src/light_test/) | Initial NeoPixel lighting prototype and subsequent lighting patterns. The active effect is the E09 spiral. |
+| [src/vibration_test/](src/vibration_test/) | Standalone E05 disc-motor test with [serial controls](docs/experiments.md#disc-motor-test-setup). |
+| [docs/](docs/) | Hardware, experiment results, and artistic direction. |
+| [AGENTS.md](AGENTS.md) | Working instructions for Codex. |
+
+Each sketch folder contains an entry point named after the folder and its own Arduino CLI profile. Choose the sketch for the test you want to run.
 
 ## Development workflow (on Ben's local Mac)
 
@@ -36,16 +31,22 @@ brew install arduino-cli
 arduino-cli version
 ```
 
-Install/confirm the official Espressif board index and core for board discovery. The initial pinned versions in the sketch profile are proposed versions, not locally tested.
+Install the official Espressif board index and ESP32 core for board discovery.
 
 ```sh
 arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli board details --fqbn esp32:esp32:XIAO_ESP32C3
-arduino-cli compile --profile xiao firmware
 ```
 
-The profile defines the board/core and NeoPixel library; Arduino CLI can fetch profile dependencies as needed. If a pinned version or board identifier is unavailable, inspect the package index/board list, choose a compatible stable version, and update the profile. Do not substitute a generic ESP32 board silently.
+Build either sketch from the repository root.
+
+```sh
+arduino-cli compile --profile xiao src/light_test
+arduino-cli compile --profile xiao src/vibration_test
+```
+
+Both profiles pin Espressif Arduino core 3.3.12 for the XIAO ESP32-C3. The light test profile also pins Adafruit NeoPixel 1.15.3. Arduino CLI can fetch profile dependencies as needed. If a pinned version or board identifier is unavailable, inspect the package index/board list, choose a compatible stable version, and update the profile. Do not substitute a generic ESP32 board silently.
 
 After Ben checks wiring and connects a data-capable USB cable:
 
@@ -58,15 +59,13 @@ Select the actual XIAO port (on macOS often /dev/cu.usbmodem\*). Do not guess if
 ```sh
 # Replace the example path with the discovered port.
 PORT=/dev/cu.usbmodemXXXX
-arduino-cli upload --profile xiao --port "$PORT" firmware
+# Set SKETCH=src/vibration_test for the motor experiment.
+SKETCH=src/light_test
+arduino-cli upload --profile xiao --port "$PORT" "$SKETCH"
 arduino-cli monitor --fqbn esp32:esp32:XIAO_ESP32C3 --port "$PORT" --config baudrate=115200
 ```
 
-If upload/serial discovery fails, check the cable, board selection, port, and Seeed's documented BOOT/RESET procedure. Native USB serial behavior depends on the board/core configuration; missing serial output alone does not prove firmware failed. The sketch never waits for a serial connection, so it can run from a USB wall supply afterward.
-
-## First conversation in Codex
-
-> Read AGENTS.md and the project docs. We're ready for the first lighting experiment (E01). Help me confirm the local Arduino CLI setup and compile the included sketch for my XIAO ESP32-C3. Once I confirm the wiring and connect the board, upload it and help me verify that all seven white LEDs light up gently. Keep it simple.
+If upload/serial discovery fails, check the cable, board selection, port, and Seeed's documented BOOT/RESET procedure. Native USB serial behavior depends on the board/core configuration; missing serial output alone does not prove firmware failed. The light test can run from a USB wall supply. The vibration test takes commands over USB serial.
 
 ## References
 
