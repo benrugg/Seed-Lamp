@@ -8,7 +8,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E01 | First warm-white light | Passed; NeoPixel Jewel lit at about 12% brightness |
 | E02 | Test each RGBW channel separately | Skipped for now |
 | E03 | Gentle fades and breathing | Complete; slow, subtle warm-white animation verified on the lamp |
-| E04 | Subtle color mixing and individual pixel patterns | Planned |
+| E04 | Warm-white and holiday color patterns | Complete; visual check passed |
 | E05 | Light through water and mechanical rippling | Idea |
 | E06 | Radar telemetry and motion mapping | Idea |
 | E07 | Presence wake/sleep and power budget | Idea |
@@ -37,7 +37,17 @@ Try it in a dim room with some diffusion. Check whether the rise and fall feel n
 
 ## E04 — Color and spatial character
 
-Explore small amounts of amber, muted red or cool blue mixed into warm white, then independent pixel patterns, gentle offsets and organic variation. Compare against pure warm white. Prefer one change at a time, within the current budget. Judge the effect through intended materials rather than staring directly at the LEDs.
+Five scenes loop every 70 seconds, with a 2.5-second crossfade into each scene. The dedicated warm-white emitter stays lit throughout.
+
+- **Candlelight** — Amber and warm white breathe at different speeds across the Jewel.
+- **Garland** — Cranberry and evergreen trade places around a gold center.
+- **Tinsel** — A soft gold crest and a trailing glint circle the outer pixels.
+- **Winter Sky** — Cool blue deepens between staggered warm-white shimmers.
+- **Ornaments** — Garnet, champagne, spruce, plum, sapphire, and copper pulse at staggered times around a warm center.
+
+The sketch compiled for the XIAO ESP32-C3 with the existing profile. A software check across a full loop verified that each pixel's combined RGBW drive stayed within the E03 white-only ceiling of 128 out of 255. Ben confirmed the colors and patterns looked great on the lamp. USB current was not measured. The Jewel's data order starts at the center and continues around the outer ring. [Adafruit Jewel layout](https://forums.adafruit.com/viewtopic.php?t=205913)
+
+Try one full loop with diffusion and see which scenes feel most like the lamp. The serial monitor prints scene names at 115200 baud.
 
 ## E05 — Optical and vibration tests
 
@@ -67,6 +77,11 @@ Measure current in each state before selecting a battery. Evaluate PIR wake dete
 - The serial monitor connected at 115200 baud after upload and showed no sketch output during the brief check. The sketch prints once at startup.
 - Ben observed that the warm-white breathing was slow and subtle, and the lamp behaved as intended.
 - USB current was not measured.
+
+### E04 — Holiday pattern result
+- Uploaded to the XIAO ESP32-C3 over USB. The flasher verified the write and reset the board.
+- The serial monitor at 115200 baud reported `E04: Garland`, confirming that the running sketch advanced into the second scene.
+- Visual check passed. Ben reported that the show looked great on the lamp.
 
 ### Next entry (fill in after experiment)
 - Date / experiment:
