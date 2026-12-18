@@ -6,8 +6,8 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | --- | --- | --- |
 | E00 | Breadboard, solder and wire initial circuit | Assembled; breadboard tested; final electrical checks not recorded |
 | E01 | First warm-white light | Passed; NeoPixel Jewel lit at about 12% brightness |
-| E02 | Test each RGBW channel separately | Planned |
-| E03 | Gentle fades and breathing | Planned |
+| E02 | Test each RGBW channel separately | Skipped for now |
+| E03 | Gentle fades and breathing | Complete; slow, subtle warm-white animation verified on the lamp |
 | E04 | Subtle color mixing and individual pixel patterns | Planned |
 | E05 | Light through water and mechanical rippling | Idea |
 | E06 | Radar telemetry and motion mapping | Idea |
@@ -31,7 +31,9 @@ Light each channel independently (red, green, blue, white) at low brightness, wi
 
 ## E03 — How light moves
 
-Try a very slow breathing effect on warm white alone. Explore different periods, minimum brightness, dwell times and curves. A smooth perceptual change is more important than linear PWM. Add time-based (millis) animation when useful; keep it simple. Test in a dim room with some diffusion.
+All seven pixels breathe together in warm white. A 13-second fade blends with a softer 21-second fade so the peaks vary. The white channel ranges from 28 to 128 out of 255, with RGB channels off. The USB current has not been measured.
+
+Try it in a dim room with some diffusion. Check whether the rise and fall feel natural and whether the dimmest glow is still visible through the material.
 
 ## E04 — Color and spatial character
 
@@ -59,6 +61,12 @@ Measure current in each state before selecting a battery. Evaluate PIR wake dete
 ### E01 — First light result
 - Ben confirmed that the wiring worked and the NeoPixel Jewel lit at about 12% brightness.
 - All seven pixels glowed evenly in warm white. Ben observed no flicker or unusual warmth in any component.
+
+### E03 — Warm-white breathing result
+- Built for the XIAO ESP32-C3, then uploaded and verified the flash over USB.
+- The serial monitor connected at 115200 baud after upload and showed no sketch output during the brief check. The sketch prints once at startup.
+- Ben observed that the warm-white breathing was slow and subtle, and the lamp behaved as intended.
+- USB current was not measured.
 
 ### Next entry (fill in after experiment)
 - Date / experiment:
