@@ -12,6 +12,8 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E05 | Light through water and mechanical rippling | Idea |
 | E06 | Radar telemetry and motion mapping | Idea |
 | E07 | Presence wake/sleep and power budget | Idea |
+| E08 | Rainbow strobe | Uploaded for a bench trial; superseded by E09 on the lamp |
+| E09 | Fast spiral with a slow color sweep | Visual check passed; try a variation through water |
 
 ## E01 — First light
 
@@ -51,7 +53,7 @@ Try one full loop with diffusion and see which scenes feel most like the lamp. T
 
 ## E05 — Optical and vibration tests
 
-First test how light behaves through/against still water with dry, electrically separate electronics. Then manually create ripples and compare the patterns. Only after that, prototype motor drive and mechanical coupling safely. Observe noise, resonance, ripple decay, stability and optical character.
+First test how light behaves through/against still water with dry, electrically separate electronics. Then manually create ripples and compare the patterns. Only after that, prototype motor drive and mechanical coupling safely. Observe noise, resonance, ripple decay, stability and optical character. Try a variation of the [E09 spiral](#e09--fast-spiral-with-a-slow-color-sweep) as a light source and see how clearly its movement reads through the water.
 
 ## E06 — Sensing
 
@@ -60,6 +62,18 @@ Read raw MR24HPC1 telemetry before connecting it to artistic behavior. Learn the
 ## E07 — Power and resting behavior
 
 Measure current in each state before selecting a battery. Evaluate PIR wake detection, radar latency and whether switching radar power actually makes sense. Consider LEDs' idle draw, regulator losses and charge/boost requirements. Avoid choosing cell size or architecture before measurements.
+
+## E08 — Rainbow strobe
+
+A standalone experiment on the seven-pixel Jewel. All seven rainbow colors flash together for 120 ms, followed by 380 ms of black. The colors advance one pixel on each flash, repeating every 3.5 seconds. The dedicated white channel is off and the combined RGB drive stays within the E04 cap.
+
+Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the write. A software check verified the palette, blackout timing, and output cap across a full loop. In [the sketch](../firmware/firmware.ino), set `kEffect` to `kRainbowStrobe` to restore this experiment or `kHolidayShow` to restore E04, then upload.
+
+## E09 — Fast spiral with a slow color sweep
+
+The center pulses just ahead of a bright head and a softer trailing glow circling the six outer pixels. The head makes one turn every 960 ms, while the color blends through the rainbow over 24 seconds. The firmware keeps the same RGBW drive cap as E04.
+
+The XIAO build and verified USB upload succeeded. A software check verified 25 turns across a full color cycle and checked the output cap. Ben liked the spiral on the lamp and found the stronger movement fun and easy to see. He wants to try a variation in the finished lamp: the moving trail might remain visible through water and feel like part of the flow. That optical effect is still to be tested. The spiral remains the active pattern.
 
 ## Observation log
 

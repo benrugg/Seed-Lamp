@@ -13,6 +13,16 @@ struct Light {
   float white;
 };
 
+constexpr Light kRainbow[kPixelCount] = {
+  {128, 0, 0, 0},   // Red
+  {96, 32, 0, 0},   // Orange
+  {64, 64, 0, 0},   // Yellow
+  {0, 128, 0, 0},   // Green
+  {0, 64, 64, 0},   // Cyan
+  {0, 0, 128, 0},   // Blue
+  {64, 0, 64, 0},   // Violet
+};
+
 float wave(float cycles) {
   constexpr float kTau = 6.2831853f;
   return 0.5f - 0.5f * cosf(kTau * cycles);
@@ -137,4 +147,40 @@ Rgbw renderPixel(uint8_t pixel, uint32_t showMs) {
 
 const char* sceneName(uint32_t showMs) {
   return kScenes[(showMs % kShowMs) / kSceneMs].name;
+}
+
+Rgbw renderRainbowStrobe(uint8_t pixel, uint32_t showMs) {
+  constexpr uint32_t kFlashMs = 120;
+
+  if (showMs % kStrobePeriodMs >= kFlashMs) {
+    return {0, 0, 0, 0};
+  }
+
+  const uint32_t flash = showMs / kStrobePeriodMs;
+  return limitOutput(kRainbow[(pixel + flash) % kPixelCount]);
+}
+
+Rgbw renderSpiral(uint8_t pixel, uint32_t showMs) {
+  const float turn = phase(showMs, kSpiralTurnMs);
+  const float palettePosition = phase(showMs, kSpiralLoopMs) * kPixelCount;
+  const uint8_t hue = static_cast<uint8_t>(palettePosition);
+  const Light color = mix(kRainbow[hue], kRainbow[(hue + 1) % kPixelCount],
+                          palettePosition - hue);
+
+  // The core pulses just ahead of the head crossing the first outer pixel.
+  float level;
+  float white;
+  if (pixel == 0) {
+    const float pulse = wave(turn + 0.60f);
+    level = 0.12f + 0.47f * pulse * pulse * pulse;
+    white = 3 + 50 * pulse * pulse * pulse;
+  } else {
+    const float position = static_cast<float>(pixel - 1) / (kPixelCount - 1);
+    const float head = wave(turn - position + 0.5f);
+    const float tail = wave(turn - position + 0.70f);
+    level = 0.05f + 0.72f * head * head * head + 0.23f * tail * tail;
+    white = 13 * head * head * head;
+  }
+
+  return limitOutput({color.red * level, color.green * level, color.blue * level, white});
 }
