@@ -5,9 +5,9 @@ A small sculptural ambient light that may respond to a person's presence, proxim
 ## Current bench results
 
 - The initial warm-white test passed. The lighting sketch now runs the E09 spiral, which Ben tested through water-filled ornaments.
-- The PWM disc motor responded to steady drive, ramps, and pulses. Its motion was too small and fast to produce visible ripples in the ornament. The next mechanical experiment calls for slower rocking with a few millimeters of travel in each direction.
+- The PWM disc motor responded to steady drive, ramps, and pulses. Its motion was too small and fast to produce visible ripples in the ornament. Manual testing established a target of about 5–10 mm of bulb travel at 4–5 Hz. The [next prototypes](docs/experiments.md#bulb-motion-target-and-prototypes) will try contactless electromagnets, a servo and fishing line, and a linked mini solenoid.
 
-See the [experiment log](docs/experiments.md) for bench observations and [hardware notes](docs/hardware.md) for wiring.
+See the [experiment log](docs/experiments.md) for bench observations and [hardware inventory](docs/hardware-inventory.md) for parts and wiring.
 
 ## Project layout
 

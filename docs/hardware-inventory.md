@@ -79,6 +79,26 @@ The motor is rated for 2.5–3.8 V. Adafruit lists about 60 mA running at 3 V. S
 
 See the [disc motor result](experiments.md#disc-motor-result) and [test setup](experiments.md#disc-motor-test-setup) for the E05 observations and serial controls.
 
+## Bulb-motion actuator prototypes
+
+| Qty | Part | Model / details | Status |
+| --- | --- | --- | --- |
+| 3 | Electromagnet module | [Keyestudio KS0320](https://www.keyestudio.com/products/keyestudio-electromagnet-module-for-arduino-diy-projects), 5 V, 300 mA max each, integrated driver with digital on/off or PWM control | Ordered |
+| 1 | Micro servo | [Adafruit #169 — TowerPro SG92R](https://www.adafruit.com/product/169), integrated driver | Ordered |
+| 1 | Mini push-pull solenoid | [Adafruit #2776](https://www.adafruit.com/product/2776), 5 V, 1.1 A at 5 V, 3 mm travel | Ordered |
+| 1 | Breadboard-friendly DC barrel jack | [Adafruit #373](https://www.adafruit.com/product/373), 2.1 mm | Ordered |
+| 1 | Servo-to-breadboard jumper cable | [Adafruit #5515](https://www.adafruit.com/product/5515) | Ordered |
+| 1 | DC power supply | 5 V, 10 A, from a previous project | Already on hand |
+
+### Actuator power and control
+
+- Power the new actuators and the solenoid driver's V+ from the external 5 V supply. Keep the XIAO USB-powered. Connect supply negative to XIAO GND for a common signal reference and keep the external +5 V separate from XIAO VUSB/5V.
+- Route actuator supply and return currents directly between the supply and the loads or solenoid driver with appropriately rated wiring and connectors. Keep high-current paths off the solderless breadboard and XIAO. Check polarity and connector ratings before powering the circuit, including the barrel jack or servo jumper if used. Keep the electrical assembly isolated from the water.
+- Reuse the existing Adafruit #5648 MOSFET driver for the bare solenoid. It accepts 3.3 V control, includes a flyback diode, and is rated for 1.5 A continuous. Use the external 5 V feed for this setup. The servo and KS0320 modules have their own drivers. [Adafruit #5648 specifications](https://www.adafruit.com/product/5648)
+- **KS0320 logic compatibility is pending bench verification.** Keyestudio shows 5 V supply power and digital/PWM control from an Arduino Uno. The documentation provides no SIG input threshold or 3.3 V guarantee. With the module powered from 5 V and the XIAO disconnected, check for voltage on SIG and use a current-limited 3.3 V test signal with a shared ground to verify reliable on/off and PWM response. Confirm SIG voltage and input current are within the XIAO GPIO ratings before direct wiring. Use a 3.3 V-to-5 V buffer if direct drive cannot be verified. [Keyestudio KS0320 documentation](https://wiki.keyestudio.com/KS0320_Keyestudio_Electromagnet_Module_%28Black_and_Environmental-friendly%29)
+
+See the [bulb-motion prototype plan](experiments.md#bulb-motion-target-and-prototypes) for the measured travel and rate.
+
 ## Later-stage inventory / proposed additions
 
 Ben purchased initial prototyping supplies; exact model, rating and wiring of these additional parts have not been confirmed in the current conversation.

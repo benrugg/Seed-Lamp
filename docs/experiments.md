@@ -9,7 +9,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E02 | Test each RGBW channel separately | Skipped for now |
 | E03 | Gentle fades and breathing | Complete; slow, subtle warm-white animation verified on the lamp |
 | E04 | Warm-white and holiday color patterns | Complete; visual check passed |
-| E05 | Light through water and mechanical rippling | Water optics and disc motor tested. Motor produced essentially no visible ripples. |
+| E05 | Light through water and mechanical rippling | Water optics and disc motor tested. Manual motion target established. Three actuator prototypes planned. |
 | E06 | Radar telemetry and motion mapping | Idea |
 | E07 | Presence wake/sleep and power budget | Idea |
 | E08 | Rainbow strobe | Uploaded for a bench trial; superseded by E09 on the lamp |
@@ -19,7 +19,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 
 Goal: confirm communication and see the independent warm-white light on all seven pixels.
 
-- Check the wiring and power-off continuity in hardware.md.
+- Check the wiring and [power-off continuity](hardware-inventory.md#before-applying-power).
 - Compile the supplied firmware for the verified XIAO ESP32-C3 board profile.
 - Connect using a USB data cable; identify the correct port, then upload.
 - Sketch initializes all pixels to off, then lights all seven white channels with global brightness 32/255 (about 12.5% digital scale, not necessarily perceived brightness).
@@ -78,11 +78,19 @@ A software sweep estimated the brightest frame at about 67 mA of emitter drive, 
 
 Ben tested the Adafruit #1201 disc motor on the water-filled ornament. The PWM controls worked as intended. Steady intensity, gradual ramps, and rhythmic pulses all worked, but the disc produced only tiny, rapid vibrations and essentially no visible ripples.
 
-For the next mechanical test, Ben wants to rock the whole bulb roughly twice per second, moving it a few millimeters to each side of its resting position. The rate and travel that produce the desired ripples are still open.
+### Bulb-motion target and prototypes
+
+In a follow-up manual test, Ben found that approximately **5–10 mm of bulb travel at 4–5 Hz** gave the desired movement. Use that as the target for the three planned prototypes.
+
+1. **Contactless electromagnetic drive.** Try the KS0320 modules, potentially with two opposing electromagnets.
+2. **Micro servo.** Use a fishing-line linkage to pull the bulb and a spring to return it.
+3. **Mini push-pull solenoid.** Couple the solenoid to the bulb mechanically and try a linkage that amplifies its 3 mm stroke if needed.
+
+Quiet operation and minimal visible hardware remain priorities. Compare the visible water motion, audible noise, and how much hardware is visible near the bulb. See the [actuator inventory and wiring plan](hardware-inventory.md#bulb-motion-actuator-prototypes).
 
 ### Disc motor test setup
 
-Use the standalone [vibration test sketch](../src/vibration_test/vibration_test.ino) and the [E05 wiring](hardware.md#on-the-bench--vibration-prototype-e05). The sketch leaves the motor off at boot. It runs from USB serial independently of the lighting and sensors.
+Use the standalone [vibration test sketch](../src/vibration_test/vibration_test.ino) and the [E05 wiring](hardware-inventory.md#on-the-bench--vibration-prototype-e05). The sketch leaves the motor off at boot. It runs from USB serial independently of the lighting and sensors.
 
 With the wiring checked and the XIAO port identified, run from the repository root. Set `PORT` to the actual XIAO port from `arduino-cli board list`.
 

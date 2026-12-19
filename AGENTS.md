@@ -5,7 +5,7 @@ This is a personal art project, not a startup, product, or engineering exercise.
 ## Start here
 
 - Read [README.md](README.md) for the current state and commands.
-- Read [docs/hardware.md](docs/hardware.md) before changing pin assignments, power use, or wiring.
+- The hardware inventory is at [docs/hardware-inventory.md](docs/hardware-inventory.md). Start there for parts on hand or ordered, pin assignments, power, and wiring.
 - Read [docs/artistic-concept.md](docs/artistic-concept.md) for the creative direction.
 - Read [docs/experiments.md](docs/experiments.md) for the next experiment and actual observations.
 
