@@ -15,6 +15,7 @@ See the [experiment log](docs/experiments.md) for bench observations and [hardwa
 | --- | --- |
 | [src/light_test/](src/light_test/) | Initial NeoPixel lighting prototype and subsequent lighting patterns. The active effect is the E09 spiral. |
 | [src/vibration_test/](src/vibration_test/) | Standalone E05 disc-motor test with [serial controls](docs/experiments.md#disc-motor-test-setup). |
+| [src/electromagnet_test/](src/electromagnet_test/) | Standalone D2 single-magnet test with [serial controls](docs/experiments.md#e10--single-electromagnet). |
 | [docs/](docs/) | Hardware, experiment results, and artistic direction. |
 | [AGENTS.md](AGENTS.md) | Working instructions for Codex. |
 
@@ -39,14 +40,15 @@ arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.
 arduino-cli board details --fqbn esp32:esp32:XIAO_ESP32C3
 ```
 
-Build either sketch from the repository root.
+Build the sketch you want from the repository root.
 
 ```sh
 arduino-cli compile --profile xiao src/light_test
 arduino-cli compile --profile xiao src/vibration_test
+arduino-cli compile --profile xiao src/electromagnet_test
 ```
 
-Both profiles pin Espressif Arduino core 3.3.12 for the XIAO ESP32-C3. The light test profile also pins Adafruit NeoPixel 1.15.3. Arduino CLI can fetch profile dependencies as needed. If a pinned version or board identifier is unavailable, inspect the package index/board list, choose a compatible stable version, and update the profile. Do not substitute a generic ESP32 board silently.
+All profiles pin Espressif Arduino core 3.3.12 for the XIAO ESP32-C3. The light test profile also pins Adafruit NeoPixel 1.15.3. Arduino CLI can fetch profile dependencies as needed. If a pinned version or board identifier is unavailable, inspect the package index/board list, choose a compatible stable version, and update the profile. Do not substitute a generic ESP32 board silently.
 
 After Ben checks wiring and connects a data-capable USB cable:
 

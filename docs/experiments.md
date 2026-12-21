@@ -14,6 +14,7 @@ The sequence is a suggestion, not a deadline. Do one experiment at a time, keep 
 | E07 | Presence wake/sleep and power budget | Idea |
 | E08 | Rainbow strobe | Uploaded for a bench trial; superseded by E09 on the lamp |
 | E09 | Fast spiral with a slow color sweep | Visual check passed; water softens the spiral into flowing color |
+| E10 | Single electromagnet | Bench test passed. Full drive was quiet, and 4 Hz pulses were the most promising. |
 
 ## E01 — First light
 
@@ -131,6 +132,42 @@ Built for the XIAO ESP32-C3 and uploaded over USB. The flasher verified the writ
 The center pulses just ahead of a bright head and a softer trailing glow circling the six outer pixels. The head makes one turn every 960 ms, while the color blends through the rainbow over 24 seconds. The initial upload used the E04 RGBW drive cap. The [brightness follow-up](#brightness-follow-up) raises it for the spiral only.
 
 The XIAO build and verified USB upload succeeded. A software check verified 25 turns across a full color cycle and checked the output cap. Ben liked the spiral on the lamp and found the stronger movement fun and easy to see. The spiral remains the active pattern. In the [E05 water test](#e05--optical-and-vibration-tests), it produced appealing changes in color and light even when the spiral shape itself was hard to read. A variation is still a candidate for the finished lamp.
+
+## E10 — Single electromagnet
+
+The [bench sketch](../src/electromagnet_test/electromagnet_test.ino) drives one active-high Keyestudio KS0320 on XIAO D2 (GPIO4). Use the [actuator wiring and 3.3 V signal checks](hardware-inventory.md#actuator-power-and-control) before energizing the module. Start with a dry bench and a small steel target that can move freely.
+
+From the repository root, set `PORT` to the XIAO port shown by `arduino-cli board list`.
+
+```sh
+arduino-cli compile --profile xiao src/electromagnet_test
+arduino-cli upload --profile xiao --port "$PORT" src/electromagnet_test
+arduino-cli monitor --fqbn esp32:esp32:XIAO_ESP32C3 --port "$PORT" --config baudrate=115200
+```
+
+Send a command followed by Enter. The output starts off and returns to zero when a trial ends. There are three seconds off between trials, including after `stop`. Duty is 1–100% at a 500 Hz PWM carrier. The force at a given duty depends on the target and gap.
+
+| Example | What to look for |
+| --- | --- |
+| `tap 30` | One 150 ms pull. Increase duty in steps at a fixed gap to find repeatable pull and release. |
+| `hold 50` | 1.5 seconds of steady drive. Compare pull at two duties with the target starting at the same gap. |
+| `ramp 70` | 1.25 seconds up to 70%, then 1.25 seconds down. Watch for when the target starts moving and when it releases. |
+| `pulse 60 4` | Five seconds of 4 Hz pulls, with 125 ms on and 125 ms off per cycle. Try 4 and 5 Hz at the same duty and compare travel, visible ripples, and noise. Pulse rates from 1 to 10 Hz are supported. |
+| `stop` / `help` | End the trial or list the commands. |
+
+### Single-magnet result
+
+The sketch compiled for the XIAO ESP32-C3 with Arduino-ESP32 3.3.12. USB flash verification passed, and the running sketch answered `help` over serial. Ben then tested one KS0320 on D2.
+
+- PWM below 100% produced audible noise at the sketch's 500 Hz carrier. At 100%, the magnet was silent to Ben while energized. Use full drive during each pulse in the next trial.
+- At full drive, the magnet began attracting the bench target from about **¼ inch (6 mm)** away. The bulb mount needs to keep its metal target close enough to the magnet while allowing the bulb to move and release. The useful gap with the bulb and its eventual target is still unknown.
+- Pulsing was the most promising mode, and **4 Hz** worked well. Use `pulse 100 4` as the single-magnet baseline.
+
+### Next trial — Three magnets around the bulb
+
+Set up the separate 5 V actuator supply and its connector, then arrange all three KS0320 modules in a circle around the bulb's mounting ring. Try a magnetically attractable metal target inside the ring where the bulb will meet the lamp top. The target material, shape, and attachment are open decisions, as is the mount that will let the bulb move and return within the short working gap.
+
+Start with full-power pulses and the 4 Hz bench result as the reference. Compare rotating the pull around the ring in sequence with an irregular firing order. Observe bulb travel, release between pulls, visible ripples, and sound while keeping the mount and gap fixed between comparisons.
 
 ## Observation log
 

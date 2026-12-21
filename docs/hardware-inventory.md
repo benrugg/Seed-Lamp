@@ -83,7 +83,7 @@ See the [disc motor result](experiments.md#disc-motor-result) and [test setup](e
 
 | Qty | Part | Model / details | Status |
 | --- | --- | --- | --- |
-| 3 | Electromagnet module | [Keyestudio KS0320](https://www.keyestudio.com/products/keyestudio-electromagnet-module-for-arduino-diy-projects), 5 V, 300 mA max each, integrated driver with digital on/off or PWM control | Ordered |
+| 3 | Electromagnet module | [Keyestudio KS0320](https://www.keyestudio.com/products/keyestudio-electromagnet-module-for-arduino-diy-projects), 5 V, 300 mA max each, integrated driver with digital on/off or PWM control | Delivered. First module's SIG reported wired to XIAO D2 (GPIO4). |
 | 1 | Micro servo | [Adafruit #169 — TowerPro SG92R](https://www.adafruit.com/product/169), integrated driver | Ordered |
 | 1 | Mini push-pull solenoid | [Adafruit #2776](https://www.adafruit.com/product/2776), 5 V, 1.1 A at 5 V, 3 mm travel | Ordered |
 | 1 | Breadboard-friendly DC barrel jack | [Adafruit #373](https://www.adafruit.com/product/373), 2.1 mm | Ordered |
