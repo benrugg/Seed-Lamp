@@ -69,6 +69,19 @@ Ben tried a second plastic ornament shaped like an old jumbo Christmas light, wi
 
 Bulb shape is another variable for the finished lamp. Compare the rounded and pointed ornaments at similar fill levels, with LED spacing and animation held steady, to see which parts of the effect carry over.
 
+#### 2026-12-21 — Current prototype vessel
+
+Ben reports that the clear jumbo Christmas-light-shaped ornament gives a much better refraction pattern than the spherical ornament. It cost about $1 at a hobby store, is fairly large (see the Apple Magic Mouse for scale), and has several possible suspension configurations for experimenting with water motion. It is the preferred vessel for now; it could also turn out to work for the finished piece, but that is not a design commitment.
+
+The decorative screw-thread cap is not a real threaded bulb socket. It pulls off, revealing a clear plastic neck and a spring-wire retaining/hanging mechanism inside the cap. Ben sees an annular space between the neck and the inside of the cap that could accommodate a magnetically attractable metal collar without changing the visible body of the bulb. No dimensions have been measured yet.
+
+Reference photos (originals saved in ChatGPT):
+
+- [IMG_3621.webp — assembled ornament beside Apple Magic Mouse](https://chatgpt.com/library?file_id=libfile_0d0360f7bd908191b19814d07754034f&account_id=b3949f3f-e30d-4f6d-9e7f-3cce6ae1bc1b)
+- [IMG_3622.webp — detached cap, spring-wire retainer and plastic neck](https://chatgpt.com/library?file_id=libfile_284abc2c16688191981658cd404f32cc&account_id=b3949f3f-e30d-4f6d-9e7f-3cce6ae1bc1b)
+
+See the [three-magnet target plan](#three-magnet-metal-target) for using this ornament as the next mechanical prototype.
+
 ### Brightness follow-up
 
 Ben liked the projection but found it dim. The brighter E09 build doubles the spiral's LED drive while keeping each pixel at or below one full channel's worth of combined RGBW output. It was built and uploaded on the existing USB setup. Ben confirmed the new version looks brighter and chose to keep this setting for now. Actual USB current remains unmeasured.
@@ -168,6 +181,20 @@ The sketch compiled for the XIAO ESP32-C3 with Arduino-ESP32 3.3.12. USB flash v
 Set up the separate 5 V actuator supply and its connector, then arrange all three KS0320 modules in a circle around the bulb's mounting ring. Try a magnetically attractable metal target inside the ring where the bulb will meet the lamp top. The target material, shape, and attachment are open decisions, as is the mount that will let the bulb move and return within the short working gap.
 
 Start with full-power pulses and the 4 Hz bench result as the reference. Compare rotating the pull around the ring in sequence with an irregular firing order. Observe bulb travel, release between pulls, visible ripples, and sound while keeping the mount and gap fixed between comparisons.
+
+#### Three-magnet metal target
+
+Ben's first choice is a removable steel washer or ring slipped over the ornament's plastic neck and hidden inside the decorative cap. If no suitable washer fits, his fallback is to glue six or more small steel slugs around the outside of the plastic neck. Both are prototype options, not final design decisions.
+
+Before buying parts or gluing anything:
+
+- Check whether the existing decorative cap itself is attracted strongly by a small permanent magnet; its metal composition is unknown. If it already offers a useful target, try it first.
+- Measure the maximum neck outside diameter (including any lip it must pass over), minimum cap inside diameter, and available axial height. Check clearance for the spring-wire retainer and make sure the cap remains securely attached with the target installed.
+- Look for a plain or zinc-plated low-carbon steel flat washer, shim washer or spacer ring with the right inner/outer diameters and thickness. If the available space is primarily a radial gap, a short steel sleeve or thin steel strip formed into a collar may fit better than a flat washer. Avoid assuming stainless steel, aluminum or brass will work; screen the actual parts with a magnet.
+- For discrete targets, consider small low-carbon steel discs (magnet strike plates/keeper discs), flat washers, or short steel tabs placed evenly around the neck. Six targets spaced 60° apart give three equally spaced electromagnets multiple possible target positions; for a fixed orientation, three aligned tabs may suffice. Compare the continuous collar and discrete targets by pull strength, added weight, gap and ease of release. For side-on poles, a taller collar or tab facing each pole may couple better than the thin edge of a flat washer.
+- Keep the light path through the opening clear and the spring-wire mechanism functional. Prefer reversible fitting first; if gluing, keep pieces securely attached and verify adhesive compatibility with the clear plastic. Test the loaded suspension dry, with a catch/support under it, before adding water; keep the electrical hardware isolated from water.
+
+The three-module trial awaits the separate 5 V supply connection and verified wiring. Test one magnet with the fitted target before running all three; the earlier 6 mm attraction distance was for a different bench target and is not a measured working gap for this ornament. No ring or slug arrangement has been tested yet.
 
 ## Observation log
 

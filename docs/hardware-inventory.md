@@ -89,6 +89,8 @@ See the [disc motor result](experiments.md#disc-motor-result) and [test setup](e
 | 1 | Breadboard-friendly DC barrel jack | [Adafruit #373](https://www.adafruit.com/product/373), 2.1 mm | Ordered |
 | 1 | Servo-to-breadboard jumper cable | [Adafruit #5515](https://www.adafruit.com/product/5515) | Ordered |
 | 1 | DC power supply | 5 V, 10 A, from a previous project | Already on hand |
+| 1 | Clear jumbo Christmas-light-shaped plastic ornament | ~$1 hobby-store find; removable decorative screw cap and spring-wire retainer | Current preferred water vessel; [photos and observations](experiments.md#2026-12-21--current-prototype-vessel) |
+| TBD | Magnetically attractable target | Removable low-carbon steel washer/collar preferred; small steel slugs/tabs as fallback | Not yet acquired or sized; [fit and test plan](experiments.md#three-magnet-metal-target) |
 
 ### Actuator power and control
 

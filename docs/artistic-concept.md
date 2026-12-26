@@ -18,6 +18,7 @@ The object could feel quietly alive: responding to someone entering the space, t
 - Try both responsive behavior and autonomous gentle variation. The piece need not constantly signal that it detects a person.
 - Avoid obvious rainbow/notification-like effects unless deliberately testing that aesthetic.
 - Let materials, optical tests and lived observations guide the design.
+- The elongated, seed-like clear Christmas-light ornament currently produces more appealing refracted patterns than the spherical ornament. Its removable cap offers a place to conceal actuation hardware. Keep this shape as a candidate for the finished piece without committing to an off-the-shelf ornament; see the [prototype vessel notes and photos](experiments.md#2026-12-21--current-prototype-vessel).
 
 ## Interaction ideas to explore
 
